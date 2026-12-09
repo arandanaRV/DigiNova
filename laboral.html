@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apuntes Visuales - Oportunidades Laborales</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+  <style>
+    .volver-index-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #173b61;
+      color: #ffffff;
+      border: 1px solid #173b61;
+      border-radius: 30px;
+      padding: 11px 20px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .volver-index-btn:hover {
+      background-color: #477eaf;
+      border-color: #477eaf;
+      transform: translateY(-2px);
+    }
+
+    .apuntes-azules {
+      background: linear-gradient(180deg, #567c8d 0%, #dae4ff 50%, #567c8d 100%);
+      padding: 40px 20px;
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      border-radius: 22px;
+      margin: 30px auto;
+      max-width: 840px;
+      box-shadow: 0 25px 50px #567c8d;
+    }
+    .apuntes-azules * { box-sizing: border-box; }
+    .aa-hoja {
+      background-color: #c8d9e6;
+      background-image: linear-gradient(#e2eefb 1.5px, transparent 1.5px), linear-gradient(90deg, #e2eefb 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+      color: #f5efeb;
+      padding: 36px 34px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.13);
+      border: 3px solid #f5efeb;
+    }
+    .aa-header {
+      text-align: center;
+      margin-bottom: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .aa-header h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2.5rem;
+      margin: 0;
+      color: #c8d9e6;
+      -webkit-text-stroke: 2px #03060a;
+      text-shadow: 3px 3px 0px #f5efeb;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .aa-doodle { font-size: 2.3rem; filter: drop-shadow(2px 2px 0px #f5efeb); }
+    .aa-top-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 28px;
+      margin-bottom: 28px;
+    }
+    .aa-step-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .aa-num {
+      width: 36px;
+      height: 36px;
+      border: 2.5px solid #0f2544;
+      border-radius: 50% 45% 52% 48%;
+      background: #dbeafe;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.25rem;
+      color: #0f2544;
+      flex-shrink: 0;
+      box-shadow: 2px 2px 0px #c8d9e6;
+    }
+    .aa-step-title h3 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.45rem;
+      margin: 0;
+      color: #0f2544;
+      text-transform: uppercase;
+    }
+    .aa-highlight { background: linear-gradient(180deg, transparent 45%, #bae6fd 45%); padding: 0 4px; }
+    .aa-texto { font-size: 1.12rem; line-height: 1.4; margin: 0 0 10px 0; color: #1e3a5f; }
+    .aa-arrow-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 7px; }
+    .aa-arrow-list li { font-size: 1.08rem; line-height: 1.35; color: #0f2544; padding-left: 22px; position: relative; }
+    .aa-arrow-list li::before { content: "➜"; position: absolute; left: 0; color: #2f4156; font-size: 0.95rem; }
+    .aa-box-tag {
+      display: inline-block;
+      background: #dbeafe;
+      border: 2px solid #567c8d;
+      border-radius: 8px;
+      padding: 4px 12px;
+      font-weight: bold;
+      color: #2f4156;
+      box-shadow: 3px 3px 0px #c8d9e6;
+      margin-bottom: 8px;
+    }
+    .aa-mid-section {
+      border-top: 2px dashed #c8d9e6;
+      border-bottom: 2px dashed #c8d9e6;
+      padding: 24px 0;
+      margin-bottom: 26px;
+    }
+    .aa-mid-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.2fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .aa-ribbon {
+      background: #dbeafe;
+      border: 2.5px solid #2f4156;
+      padding: 8px 20px;
+      border-radius: 6px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.3rem;
+      color: #0f2544;
+      box-shadow: 4px 4px 0px #567c8d;
+      display: inline-block;
+    }
+    .aa-cloud {
+      background: #eff6ff;
+      border: 2.5px solid #2f4156;
+      border-radius: 28px 28px 28px 6px;
+      padding: 12px 18px;
+      font-size: 1.05rem;
+      color: #2f4156;
+      box-shadow: 3px 3px 0px #aebaf1;
+      margin-top: 10px;
+    }
+    .aa-sub-card {
+      background: #f0f7ff;
+      border: 2px solid #c8d9e6;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+    }
+    .aa-roman {
+      background: #567c8d;
+      color: #88c1c5;
+      border: 2px solid #2f4156;
+      border-radius: 50%;
+      width: 26px;
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.85rem;
+      margin-right: 6px;
+    }
+    .aa-bottom-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 26px;
+      align-items: center;
+    }
+    .aa-braces {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.45rem;
+      color: #2f4156;
+    }
+    .aa-brace { font-size: 2.3rem; color: #c8d9e6; line-height: 1; }
+    .aa-stamp {
+      border: 3px solid #567c8d;
+      background: #dbeafe;
+      border-radius: 50%;
+      width: 155px;
+      height: 155px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      transform: rotate(-6deg);
+      box-shadow: 4px 4px 0px #2f4156;
+    }
+    .aa-stamp strong { font-family: 'Fredoka', sans-serif; font-size: 1.05rem; color: #0f2544; text-transform: uppercase; }
+    .aa-stamp span { font-size: 0.9rem; color: #2f4156; margin-top: 4px; }
+    .aa-final-note {
+      margin-top: 10px;
+      background: #dbeafe;
+      border-left: 5px solid #2f4156;
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
+      font-size: 1.1rem;
+      line-height: 1.4;
+      color: #0f2544;
+    }
+    @media (max-width: 700px) {
+      .apuntes-azules { padding: 18px 10px; border-radius: 0; }
+      .aa-hoja { padding: 24px 16px; }
+      .aa-header h2 { font-size: 1.85rem; }
+      .aa-top-grid, .aa-mid-grid, .aa-bottom-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="index.html" class="volver-index-btn">← Volver al inicio</a>
+
+  <section class="apuntes-azules" id="apuntes-oportunidades">
+    <div class="aa-hoja">
+
+      <header class="aa-header">
+        <span class="aa-doodle">📓</span>
+        <h2>Oportunidades Laborales</h2>
+        <span class="aa-doodle">💼</span>
+      </header>
+
+      <div class="aa-top-grid">
+        <div>
+          <div class="aa-step-title">
+            <span class="aa-num">1</span>
+            <h3><span class="aa-highlight">Prepara</span> tu inicio</h3>
+          </div>
+          <p class="aa-texto">No necesitas años de experiencia para arrancar. Busca esquemas pensados para estudiantes y jóvenes:</p>
+          <ul class="aa-arrow-list">
+            <li><strong>Prácticas y estadías</strong> profesionales.</li>
+            <li><strong>Puestos Trainee / Junior</strong> donde te capacitan desde cero.</li>
+            <li><strong>Programas de aprendices</strong> (como <em>Jóvenes Construyendo el Futuro</em>).</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="aa-step-title">
+            <span class="aa-num">2</span>
+            <h3>Sin experiencia</h3>
+          </div>
+          <p class="aa-texto">Las empresas que buscan talento joven valoran más tu actitud y potencial:</p>
+          <ul class="aa-arrow-list">
+            <li><strong>Proyectos escolares:</strong> Trabajos en equipo, investigaciones o prototipos.</li>
+            <li><strong>Habilidades digitales:</strong> Office, diseño, redes sociales o idiomas.</li>
+            <li><strong>Actividades extra:</strong> Voluntariado, servicio social, deportes o cursos en línea.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="aa-mid-section">
+        <div class="aa-mid-grid">
+          <div>
+            <div class="aa-step-title">
+              <span class="aa-num">3</span>
+              <span class="aa-ribbon">Al entrar a trabajar</span>
+            </div>
+            <div class="aa-cloud">
+              💬 Incluso en tu <strong>primer empleo formal</strong>, cuentas con respaldo legal y condiciones básicas que debes conocer.
+            </div>
+          </div>
+
+          <div>
+            <div class="aa-sub-card">
+              <div class="aa-box-tag"><span class="aa-roman">I</span> Contrato Claro</div>
+              <p class="aa-texto" style="margin:0;">Debe especificar por escrito tu horario, actividades a realizar, sueldo y duración.</p>
+            </div>
+            <div class="aa-sub-card" style="margin-bottom:0;">
+              <div class="aa-box-tag"><span class="aa-roman">II</span> Prestaciones de Ley</div>
+              <p class="aa-texto" style="margin:0;">Tienes derecho a seguro social (IMSS), aguinaldo, vacaciones y días de descanso obligatorios.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="aa-bottom-grid">
+        <div>
+          <div class="aa-step-title">
+            <span class="aa-num">4</span>
+            <div class="aa-braces">
+              <span class="aa-brace">{</span>
+              <span>TU CURRÍCULUM</span>
+              <span class="aa-brace">}</span>
+            </div>
+          </div>
+          <p class="aa-texto">Mantén tu CV en máximo <strong>una cuartilla</strong>, claro, ordenado y sin faltas de ortografía.</p>
+
+          <div class="aa-step-title" style="margin-top:18px;">
+            <span class="aa-num">5</span>
+            <h3><span class="aa-highlight">Consejo Clave</span></h3>
+          </div>
+          <div class="aa-final-note">
+            Prepara una breve presentación personal sobre tus metas, tu disposición para aprender y lo que te gustaría aportar en tu primer empleo.
+          </div>
+        </div>
+
+        <div>
+          <div class="aa-stamp">
+            <strong>¡Ojo con esto!</strong>
+            <span>Ninguna empresa seria te pedirá dinero para contratarte</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</body>
+</html>

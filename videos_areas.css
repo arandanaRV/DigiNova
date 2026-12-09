@@ -1,0 +1,480 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+:root {
+  --navy: #2F4156;
+  --teal: #567C8D;
+  --sky-blue: #C8D9E6;
+  --beige: #F5EFEB;
+  --white: #FFFFFF;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--beige);
+  color: var(--navy);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Barra superior fija */
+.topbar {
+  height: 80px;
+  background-color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 7%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--sky-blue);
+}
+
+.logo {
+  font: 800 27px 'Manrope', sans-serif;
+  letter-spacing: -1.5px;
+  color: var(--navy);
+  white-space: nowrap;
+}
+
+.logo span:first-child {
+  color: var(--teal);
+}
+
+.logo-dot {
+  color: var(--sky-blue);
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--navy);
+}
+
+.nav-links a:hover,
+.nav-links a.active-link {
+  color: var(--teal);
+  font-weight: 700;
+}
+
+.menu-toggle {
+  display: none;
+  border: 1px solid var(--sky-blue);
+  background-color: var(--beige);
+  color: var(--navy);
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.back-btn {
+  background-color: var(--navy);
+  color: var(--white);
+  padding: 11px 20px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: 0.25s;
+}
+
+.back-btn:hover {
+  background-color: var(--teal);
+}
+
+main {
+  padding-top: 80px;
+}
+
+/* Encabezado de tema fijo + GIF fijo */
+.banner-fijo {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
+  color: var(--white);
+  padding: 58px 7%;
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  background-color: rgba(200, 217, 230, 0.2);
+  color: var(--sky-blue);
+  border: 1px solid var(--sky-blue);
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+
+h1, h2 {
+  font-family: 'Manrope', sans-serif;
+}
+
+.banner-texto h1 {
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.15;
+  letter-spacing: -1.2px;
+  margin-bottom: 12px;
+}
+
+.banner-texto p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--sky-blue);
+}
+
+.gif-decorativo-box {
+  background-color: var(--white);
+  color: var(--navy);
+  border: 2px solid var(--sky-blue);
+  border-radius: 18px;
+  padding: 12px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.16);
+}
+
+.gif-etiqueta {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--teal);
+  margin-bottom: 8px;
+}
+
+.gif-decorativo-box img {
+  width: 100%;
+  height: 165px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+
+/* Franja de GIFs decorativos fijos */
+.franja-gifs {
+  max-width: 1160px;
+  margin: 34px auto 0;
+  padding: 0 28px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.gif-card-fija {
+  background-color: var(--white);
+  border: 1px solid var(--sky-blue);
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 8px 22px rgba(47, 65, 86, 0.05);
+}
+
+.gif-card-fija img {
+  width: 110px;
+  height: 76px;
+  object-fit: cover;
+  border-radius: 10px;
+  background-color: var(--sky-blue);
+  flex-shrink: 0;
+}
+
+.gif-card-fija span {
+  font-family: 'Manrope', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* Cuadrícula de 10 videos */
+.videos-wrap {
+  max-width: 1160px;
+  margin: auto;
+  padding: 36px 28px 80px;
+}
+
+.videos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.video-card {
+  background-color: var(--white);
+  border: 1px solid var(--sky-blue);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 26px rgba(47, 65, 86, 0.06);
+  transition: 0.25s;
+}
+
+.video-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--teal);
+}
+
+.thumb-link {
+  position: relative;
+  display: block;
+  height: 205px;
+  background-color: var(--sky-blue);
+  overflow: hidden;
+}
+
+.thumb-link img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.video-num {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background-color: var(--navy);
+  color: var(--white);
+  font: 700 11px 'Manrope', sans-serif;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
+.play-badge {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background-color: var(--navy);
+  color: var(--white);
+  border: 1px solid var(--sky-blue);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+
+.video-info {
+  padding: 22px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.subtema-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--teal);
+  margin-bottom: 8px;
+}
+
+.video-info h2 {
+  font-size: 19px;
+  line-height: 1.3;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+
+.video-info p {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--navy);
+  opacity: 0.88;
+  margin-bottom: 18px;
+  flex: 1;
+}
+
+.yt-btn {
+  align-self: flex-start;
+  background-color: var(--navy);
+  color: var(--white);
+  padding: 10px 18px;
+  border-radius: 24px;
+  font-size: 12px;
+  font-weight: 700;
+  transition: 0.2s;
+}
+
+.yt-btn:hover {
+  background-color: var(--teal);
+}
+
+footer {
+  background-color: var(--navy);
+  color: var(--white);
+  padding: 35px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+footer .logo {
+  color: var(--white);
+  font-size: 23px;
+}
+
+footer p,
+footer small {
+  font-size: 12px;
+  color: var(--sky-blue);
+}
+
+@media (max-width: 860px) {
+  .banner-fijo,
+  .franja-gifs,
+  .videos-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 80px;
+    left: 0;
+    right: 0;
+    background-color: var(--white);
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px 7%;
+    border-bottom: 1px solid var(--sky-blue);
+    box-shadow: 0 12px 24px rgba(47, 65, 86, 0.12);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .back-btn {
+    padding: 9px 14px;
+    font-size: 11px;
+  }
+
+  footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ADAPTACIÓN PARA TODOS LOS DISPOSITIVOS */
+
+/* Tablets */
+@media (max-width: 860px) {
+
+    .photo-panel {
+        width: 100%;
+        max-width: 600px;
+        margin: auto;
+    }
+
+    .photo-slide img {
+        width: 100%;
+        height: auto;
+        max-height: 350px;
+        object-fit: cover;
+    }
+
+}
+
+/* Celulares */
+@media (max-width: 650px) {
+
+    .photo-panel {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .photo-heading {
+        font-size: 13px;
+    }
+
+    .photo-slide {
+        width: 100%;
+    }
+
+    .photo-slide img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+    }
+
+    .photo-slide-info {
+        font-size: 13px;
+    }
+
+    .photo-controls {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+    }
+
+    .photo-controls button {
+        min-width: 40px;
+        min-height: 40px;
+    }
+
+    .intro-texto h1 {
+        font-size: 30px;
+    }
+
+    .contenido-subtema {
+        padding: 18px;
+    }
+
+    .gif-box img,
+    .gif-box-dos img {
+        height: auto;
+        max-height: 220px;
+    }
+
+}
+
+/* Celulares pequeños */
+@media (max-width: 380px) {
+
+    .photo-slide img {
+        height: 180px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .intro-digital {
+        padding: 40px 5%;
+    }
+
+}

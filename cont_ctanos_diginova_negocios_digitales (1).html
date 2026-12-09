@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Contacto | DigiNova</title>
+  <link rel="stylesheet" href="contacto.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="index.html">Digi<span>N</span>ova<span class="logo-dot">.</span></a>
+
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menú de navegación" aria-expanded="false">
+      ☰
+    </button>
+
+    <nav class="nav-links" id="nav-links">
+      <a href="index.html#inicio">Inicio</a>
+      <a href="index.html#informacion">Información</a>
+      <a href="index.html#servicios">Modelos de negocios</a>
+      <a href="#foro-comunidad">Comunidad</a>
+      <a href="noticias.html">Noticias</a>
+      <a href="contacto.html" class="active-link">Contacto</a>
+      <a class="back-btn mobile-only" href="index.html">← Volver al inicio</a>
+    </nav>
+
+    <a class="back-btn desktop-only" href="index.html">← Volver al inicio</a>
+  </header>
+
+  <main>
+    <!-- Encabezado principal -->
+    <section class="contacto-banner">
+      <div class="banner-inner">
+        <span class="badge">CONTACTO DIRECTO · DIGINOVA</span>
+        <h1>Envíanos un mensaje por correo</h1>
+        <p>Escribe desde computadora, tablet o teléfono y envía tu consulta directamente a <strong>diginova567@gmail.com</strong>.</p>
+      </div>
+    </section>
+
+    <!-- Formulario funcional + Información de contacto -->
+    <section class="contacto-layout">
+      <div class="form-card">
+        <h2>Redactar correo</h2>
+        <p class="form-sub">Al enviar, se abrirá tu aplicación de correo predeterminada con el mensaje listo para <strong>diginova567@gmail.com</strong>.</p>
+
+        <form id="form-correo" novalidate>
+          <div class="campo-grupo">
+            <label for="destinatario">Correo destinatario</label>
+            <input type="email" id="destinatario" name="destinatario" value="diginova567@gmail.com" readonly>
+          </div>
+
+          <div class="fila-doble">
+            <div class="campo-grupo">
+              <label for="nombre">Tu nombre completo *</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Ej. Michelle Silva" autocomplete="name" required>
+            </div>
+
+            <div class="campo-grupo">
+              <label for="remitente">Tu correo electrónico *</label>
+              <input type="email" id="remitente" name="remitente" placeholder="tucorreo@ejemplo.com" autocomplete="email" inputmode="email" required>
+            </div>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="asunto">Asunto *</label>
+            <input type="text" id="asunto" name="asunto" placeholder="Ej. Consulta sobre negocios digitales" required>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="mensaje">Mensaje *</label>
+            <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribe aquí tu mensaje..." required></textarea>
+          </div>
+
+          <p id="estado-form" class="estado-msg" aria-live="polite"></p>
+
+          <div class="acciones-form">
+            <button type="submit" class="btn-enviar">Enviar correo a diginova567@gmail.com ↗</button>
+            <button type="button" id="btn-copiar" class="btn-secundario">Copiar mensaje</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tarjeta lateral con datos directos -->
+      <aside class="info-lateral">
+        <div class="info-box">
+          <span class="etiqueta-lat">CORREO OFICIAL</span>
+          <h3>diginova567@gmail.com</h3>
+          <p>Puedes escribirnos directamente desde cualquier dispositivo o usar el formulario para preparar el mensaje automáticamente.</p>
+          <a class="direct-mail-btn" href="mailto:diginova567@gmail.com?subject=Contacto%20desde%20DigiNova">Abrir correo directo ↗</a>
+        </div>
+
+        <div class="info-box">
+          <span class="etiqueta-lat">ATENCIÓN Y RESPUESTA</span>
+          <ul>
+            <li><strong>Tema:</strong> Negocios digitales</li>
+            <li><strong>Horario:</strong> Lunes a viernes · 9:00 a 18:00</li>
+            <li><strong>Tiempo estimado:</strong> Menos de 24 horas hábiles</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+ <footer>
+  <div class="footer-left">
+    <a class="logo" href="index.html">Digi<span>N</span>ova<span class="logo-dot">.</span></a>
+    <div class="integrantes">
+      <p>Brenda Arasely Romero Vega</p>
+      <p>Anelys Guadalupe Hurtado Miranda</p>
+      <p>Michelle Silva</p>
+      <p>Jesús Rafael Rodríguez Enríquez</p>
+    </div>
+  </div>
+
+  <div class="footer-center">
+    <p>Aprende. Diseña. Transforma.</p>
+  </div>
+
+  <div class="footer-right">
+    <small>© 2026 DigiNova. Todos los derechos reservados.</small>
+  </div>
+</footer>
+
+  <script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+
+    menuToggle.addEventListener('click', function () {
+      const abierto = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', abierto);
+      menuToggle.textContent = abierto ? '✕' : '☰';
+    });
+
+    // Cierra el menú móvil al tocar un enlace o redimensionar a escritorio
+    navLinks.querySelectorAll('a').forEach(function (enlace) {
+      enlace.addEventListener('click', function () {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '☰';
+      });
+    });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 960 && navLinks.classList.contains('open')) {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '☰';
+      }
+    });
+
+    // Envío de correo hacia diginova567@gmail.com
+    const form = document.getElementById('form-correo');
+    const estado = document.getElementById('estado-form');
+    const btnCopiar = document.getElementById('btn-copiar');
+    const correoDestino = 'diginova567@gmail.com';
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const nombre = document.getElementById('nombre').value.trim();
+      const remitente = document.getElementById('remitente').value.trim();
+      const asunto = document.getElementById('asunto').value.trim();
+      const mensaje = document.getElementById('mensaje').value.trim();
+
+      if (!nombre || !remitente || !asunto || !mensaje) {
+        estado.textContent = 'Por favor completa todos los campos obligatorios antes de enviar.';
+        estado.className = 'estado-msg error';
+        return;
+      }
+
+      const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(remitente);
+      if (!emailValido) {
+        estado.textContent = 'Ingresa un correo electrónico válido.';
+        estado.className = 'estado-msg error';
+        return;
+      }
+
+      const cuerpo =
+        `Nombre: ${nombre}\n` +
+        `Correo de contacto: ${remitente}\n\n` +
+        `Mensaje:\n${mensaje}`;
+
+      const mailtoUrl =
+        `mailto:${correoDestino}` +
+        `?subject=${encodeURIComponent(asunto)}` +
+        `&body=${encodeURIComponent(cuerpo)}`;
+
+      estado.textContent = `Abriendo aplicación de correo para enviar tu mensaje a ${correoDestino}...`;
+      estado.className = 'estado-msg exito';
+
+      window.location.href = mailtoUrl;
+    });
+
+    btnCopiar.addEventListener('click', async function () {
+      const nombre = document.getElementById('nombre').value.trim() || 'Sin especificar';
+      const remitente = document.getElementById('remitente').value.trim() || 'Sin especificar';
+      const asunto = document.getElementById('asunto').value.trim() || 'Sin asunto';
+      const mensaje = document.getElementById('mensaje').value.trim();
+
+      if (!mensaje) {
+        estado.textContent = 'Escribe un mensaje primero para poder copiarlo.';
+        estado.className = 'estado-msg error';
+        return;
+      }
+
+      const textoCompleto =
+        `Para: ${correoDestino}\n` +
+        `De: ${nombre} (${remitente})\n` +
+        `Asunto: ${asunto}\n\n` +
+        `${mensaje}`;
+
+      try {
+        await navigator.clipboard.writeText(textoCompleto);
+        estado.textContent = `Mensaje copiado al portapapeles listo para enviar a ${correoDestino}.`;
+        estado.className = 'estado-msg exito';
+      } catch (err) {
+        estado.textContent = 'No se pudo copiar automáticamente; selecciona y copia el texto manualmente.';
+        estado.className = 'estado-msg error';
+      }
+    });
+  </script>
+</body>
+</html>
